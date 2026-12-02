@@ -174,7 +174,7 @@ const translations = {
     en: {
         themeLabel: 'Switch theme',
         langLabel: 'Switch language',
-        logoArc: 'Artistic Skating School',
+        logoArc: 'Artistic Skating Club',
         heroSubtitle: 'Formative and competitive club',
         homeTitle: 'Discover more about Ayekantún',
         footer: {
@@ -183,7 +183,7 @@ const translations = {
             emailLabel: 'Email:',
             whatsappLabel: 'WhatsApp:',
             socialTitle: 'Follow Us on Social Media',
-            copyright: '© 2017 Ayekantún - Artistic Skating School. All rights reserved.',
+            copyright: '© 2017 Ayekantún - Artistic Skating Club. All rights reserved.',
             location: 'Quilpué, Valparaíso Region, Chile'
         },
         cards: {
@@ -231,7 +231,7 @@ const translations = {
             informacion: 'Information'
         },
         pageTitles: {
-            home: 'Ayekantún - Artistic Skating School',
+            home: 'Ayekantún - Artistic Skating Club',
             contacto: 'Ayekantún - Contact',
             deportistas: 'Ayekantún - Athletes',
             entrenadora: 'Ayekantún - Coach',
@@ -353,7 +353,7 @@ var staticTextTranslations = {
     'Correo': 'Email',
     '© 2026 Ayekantún · Club de Patinaje Artístico · Quilpué, Región de Valparaíso, Chile': '© 2026 Ayekantún · Artistic Skating Club · Quilpué, Valparaíso Region, Chile',
     'Horarios': 'Schedule',
-    'Estos son nuestros horarios habituales para las clases de la escuelita.': 'These are the usual class times for our skating school.',
+    'Estos son nuestros horarios habituales para las clases de la escuelita.': 'These are the usual class times for La Escuelita.',
     'Lunes y miércoles: 4:00 PM - 6:00 PM': 'Monday and Wednesday: 4:00 PM - 6:00 PM',
     'Martes y jueves: 6:00 PM - 8:00 PM': 'Tuesday and Thursday: 6:00 PM - 8:00 PM',
     'Viernes: 4:00 PM - 6:00 PM': 'Friday: 4:00 PM - 6:00 PM',
@@ -538,35 +538,7 @@ function translateSpanishDate(value) {
 
 var siteVisitsUrl = 'https://sergioruiz2026.github.io/mi-pagina-web/';
 
-function updateSiteClock() {
-    var timeElement = document.querySelector('.site-utility__time');
-    var dateElement = document.querySelector('.site-utility__date');
-    if (!timeElement || !dateElement) return;
-
-    var lang = document.documentElement.lang === 'en' ? 'en-US' : 'es-CL';
-    var now = new Date();
-    timeElement.textContent = new Intl.DateTimeFormat(lang, {
-        timeZone: 'America/Santiago',
-        hour: '2-digit',
-        minute: '2-digit',
-        hourCycle: 'h23'
-    }).format(now);
-    dateElement.textContent = new Intl.DateTimeFormat(lang, {
-        timeZone: 'America/Santiago',
-        weekday: 'short',
-        day: 'numeric',
-        month: 'short'
-    }).format(now);
-}
-
-function updateSiteWidgetLanguage(lang) {
-    var utility = document.querySelector('.site-utility');
-    if (utility) {
-        utility.setAttribute('aria-label', lang === 'en'
-            ? 'Date and time in Quilpué'
-            : 'Fecha y hora de Quilpué');
-    }
-
+function updateSiteVisitCounterLanguage(lang) {
     var counterImage = document.querySelector('.site-visit-counter img');
     var counterLink = document.querySelector('.site-visit-counter a');
     if (counterImage) {
@@ -580,43 +552,21 @@ function updateSiteWidgetLanguage(lang) {
     }
 }
 
-function addSiteWidgetStyles() {
+function addSiteVisitCounterStyles() {
     if (document.getElementById('site-widget-styles')) return;
     var style = document.createElement('style');
     style.id = 'site-widget-styles';
     style.textContent = [
-        '.site-utility{min-height:30px;padding:4px 20px;display:flex;justify-content:flex-end;align-items:center;gap:8px;background:var(--bg,#faf7f7);color:var(--muted,#5c5555);font:500 .72rem/1.35 Inter,system-ui,sans-serif;border-bottom:1px solid var(--line,#eadede)}',
-        '.site-utility__group{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}',
-        '.site-utility__separator{opacity:.55}',
         '.site-visit-counter{display:flex;justify-content:center;align-items:center;gap:8px;margin:12px auto 0;padding:10px 16px;border-top:1px solid var(--line,#eadede);color:var(--muted,#5c5555);font:500 .72rem/1.4 Inter,system-ui,sans-serif}',
         '.site-visit-counter a{display:inline-flex;align-items:center;min-height:20px}',
         '.site-visit-counter img{display:block;width:auto;height:20px;border:0}',
-        '@media(max-width:480px){.site-utility{gap:5px;padding:4px 12px;font-size:.66rem}.site-utility__group{gap:4px}.site-visit-counter{padding:9px 12px}}'
+        '@media(max-width:480px){.site-visit-counter{padding:9px 12px}}'
     ].join('');
     document.head.appendChild(style);
 }
 
-function initSiteWidgets() {
-    addSiteWidgetStyles();
-
-    if (!document.querySelector('.site-utility')) {
-        var utility = document.createElement('div');
-        utility.className = 'site-utility';
-        utility.setAttribute('role', 'group');
-        utility.setAttribute('aria-label', 'Fecha y hora de Quilpué');
-        utility.innerHTML = [
-            '<span class="site-utility__group">Quilpué</span>',
-            '<span class="site-utility__separator" aria-hidden="true">·</span>',
-            '<time class="site-utility__time"></time>',
-            '<span class="site-utility__separator" aria-hidden="true">·</span>',
-            '<time class="site-utility__date"></time>'
-        ].join('');
-        var navigation = document.querySelector('.site-nav') || document.querySelector('body > nav');
-        if (navigation) navigation.insertAdjacentElement('beforebegin', utility);
-        else document.body.insertAdjacentElement('afterbegin', utility);
-        updateSiteClock();
-        window.setInterval(updateSiteClock, 30000);
-    }
+function initSiteVisitCounter() {
+    addSiteVisitCounterStyles();
 
     if (!document.querySelector('.site-visit-counter')) {
         var counter = document.createElement('div');
@@ -768,8 +718,7 @@ function applyLanguage(lang) {
         logoArcText.textContent = translations[lang].logoArc;
     }
 
-    updateSiteClock();
-    updateSiteWidgetLanguage(lang);
+    updateSiteVisitCounterLanguage(lang);
 
     var pageKey = 'home';
     var pathname = window.location.pathname.toLowerCase();
@@ -901,7 +850,7 @@ function initSite() {
     });
 
     initMusicPlayers();
-    initSiteWidgets();
+    initSiteVisitCounter();
 
     var navInner = document.querySelector('.site-nav .nav-inner');
     if (navInner && !navInner.querySelector('.nav-controls')) {
@@ -936,16 +885,17 @@ function initSite() {
     var toggles = document.querySelectorAll('.nav-toggle');
     toggles.forEach(function(btn){
         btn.addEventListener('click', function(){
-            var expanded = this.getAttribute('aria-expanded') === 'true';
-            this.setAttribute('aria-expanded', String(!expanded));
             var nav = this.closest('.site-nav');
             var links = nav ? nav.querySelector('.nav-links') : null;
             if (links) {
-                links.classList.toggle('show');
-                var submenu = links.querySelector('.submenu');
-                var submenuToggle = links.querySelector('.submenu-toggle');
-                if (submenu) submenu.classList.remove('open');
-                if (submenuToggle) submenuToggle.setAttribute('aria-expanded', 'false');
+                var isOpen = links.classList.toggle('show');
+                this.setAttribute('aria-expanded', String(isOpen));
+                links.querySelectorAll('.submenu').forEach(function(submenu){
+                    submenu.classList.remove('open');
+                });
+                links.querySelectorAll('.submenu-toggle').forEach(function(submenuToggle){
+                    submenuToggle.setAttribute('aria-expanded', 'false');
+                });
             }
         });
     });

@@ -10,15 +10,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="design-system.css">
+    <link rel="stylesheet" href="navigation.css">
 </head>
 <body>
     <nav class="site-nav">
         <div class="container nav-inner">
-            <h1 class="crisp">Ayekantún</h1>
+            <a class="brand-home" href="index.html#inicio"><h1 class="crisp">Ayekantún</h1></a>
             <button class="nav-toggle" aria-expanded="false" aria-label="Abrir menú">☰</button>
             <ul class="nav-links">
                 <li class="has-submenu">
-                    <button class="submenu-toggle" aria-expanded="false">Inicio</button>
+                    <button class="submenu-toggle" aria-expanded="false" data-i18n="nav.inicio">Inicio</button>
                     <ul class="submenu" aria-label="Submenú Inicio">
                         <li><a href="index.html">Inicio</a></li>
                         <li><a href="index.html#historia">Historia</a></li>
@@ -28,7 +29,7 @@
                     </ul>
                 </li>
                 <li class="has-submenu">
-                    <button class="submenu-toggle" aria-expanded="false">La Escuelita</button>
+                    <button class="submenu-toggle" aria-expanded="false" data-i18n="nav.laEscuelita">La Escuelita</button>
                     <ul class="submenu" aria-label="Submenú La Escuelita">
                         <li><a href="la-esculita.html">La Escuelita</a></li>
                         <li><a href="inscripciones.html">Inscripciones</a></li>
