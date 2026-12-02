@@ -1,24 +1,3 @@
-// LIKES
-function darLike(boton) {
-    var span      = boton.querySelector('span');
-    var yaLikeado = boton.getAttribute('data-liked') === 'si';
-    var cantidad  = parseInt(span.textContent) || 0;
-
-    if (yaLikeado) {
-        span.textContent = cantidad - 1;
-        boton.setAttribute('data-liked', 'no');
-        boton.classList.remove('liked');
-    } else {
-        span.textContent = cantidad + 1;
-        boton.setAttribute('data-liked', 'si');
-        boton.classList.add('liked');
-        boton.style.transform = 'scale(1.2)';
-        setTimeout(function () {
-            boton.style.transform = 'scale(1)';
-        }, 150);
-    }
-}
-
 // MODAL
 function abrirImagen(src, alt) {
     var modal        = document.getElementById('modal');

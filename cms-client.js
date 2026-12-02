@@ -138,18 +138,7 @@
         image.addEventListener("click", () => {
           if (typeof window.abrirImagen === "function") window.abrirImagen(image.src, image.alt);
         });
-        const like = document.createElement("button");
-        like.className = "like-btn";
-        like.type = "button";
-        like.setAttribute("aria-label", "Dar like");
-        like.textContent = "❤️ ";
-        const likes = document.createElement("span");
-        likes.textContent = "0";
-        like.append(likes);
-        like.addEventListener("click", () => {
-          if (typeof window.darLike === "function") window.darLike(like);
-        });
-        card.append(image, like);
+        card.append(image);
         galleryGrid.append(card);
       }
     }
