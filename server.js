@@ -106,7 +106,7 @@ const DEFAULT_CONTENT = {
   "contact.formText": "Completa el siguiente formulario y nos pondremos en contacto contigo pronto:",
   "thanks.title": "¡Gracias! — Inscripción recibida",
   "thanks.message": "Hemos recibido tu solicitud de inscripción en Ayekantún. Revisa tu correo electrónico; te contactaremos en un plazo máximo de 48 horas para confirmar la inscripción y los horarios.",
-  "thanks.followUp": "Si no recibes respuesta, escríbenos a",
+  "thanks.followUp": "Si no recibes respuesta, contáctanos:",
   ...Object.fromEntries(Array.from({ length: 12 }, (_, i) => [
     `athletes.card${i + 1}Name`,
     `athletes.card${i + 1}Description`,

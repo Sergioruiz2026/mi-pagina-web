@@ -1,0 +1,65 @@
+.support-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 14px 15px 20px;
+    background: #1a1a1a;
+    color: #b5aaaa;
+}
+
+.support-card__icon {
+    margin-bottom: 18px;
+    color: #ff4d78;
+    font-size: 2.1rem;
+    line-height: 1;
+}
+
+.support-card h3,
+.page-footer .support-card h3 {
+    margin: 0 0 12px;
+    color: #f5f0f0;
+    font-size: 1.75rem;
+    line-height: 1.2;
+}
+
+.support-card p,
+.page-footer .support-card p {
+    margin: 0;
+    color: #b5aaaa;
+    font-size: 1.2rem;
+    line-height: 1.4;
+}
+
+.support-card__name,
+.page-footer .support-card__name {
+    margin-bottom: 2px !important;
+}
+
+.support-card__contact,
+.page-footer .support-card__contact {
+    margin-top: 5px !important;
+}
+
+.support-card__label i,
+.page-footer .support-card__label i {
+    margin-right: 5px;
+}
+
+.support-card__contact a,
+.page-footer .support-card__contact a {
+    color: #ff1739 !important;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.support-card__email .support-card__label,
+.support-card__email a,
+.page-footer .support-card__email .support-card__label,
+.page-footer .support-card__email a {
+    display: block;
+}
+
+@media (max-width: 480px) {
+    .support-card p {
+        font-size: 1.05rem;
+    }
+}
