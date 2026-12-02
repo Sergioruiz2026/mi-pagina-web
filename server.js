@@ -19,7 +19,7 @@ const SESSION_SECRET = process.env.SESSION_SECRET;
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const DEFAULT_CONTENT = {
   "site.name": "Ayekantún",
-  "site.email": "sergio.ruiz.espinoza@gmail.com",
+  "site.email": "soporteinformatico2314@gmail.com",
   "site.phone": "+56 9 9713 1557",
   "site.whatsapp": "56997131557",
   "site.address": "Quilpué, Región de Valparaíso, Chile",

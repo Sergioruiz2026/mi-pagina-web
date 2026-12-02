@@ -341,17 +341,9 @@
       const whatsappDisplay = whatsapp.startsWith("56") && whatsapp.length === 11
         ? `+56 9 ${whatsapp.slice(3, 7)} ${whatsapp.slice(7)}`
         : `+${whatsapp}`;
-      document.querySelectorAll('a[href*="wa.me"]').forEach((link) => {
+      document.querySelectorAll('a[data-support-whatsapp][href*="wa.me"]').forEach((link) => {
         link.href = `https://wa.me/${whatsapp}`;
         if (/\+?[\d\s()-]{8,}/.test(link.textContent)) link.textContent = whatsappDisplay;
-      });
-      document.querySelectorAll('[onclick*="wa.me"]').forEach((button) => {
-        if (button.dataset.whatsappWired) return;
-        button.removeAttribute("onclick");
-        button.dataset.whatsappWired = "true";
-        button.addEventListener("click", () => {
-          window.open(`https://wa.me/${whatsapp}`, "_blank", "noopener,noreferrer");
-        });
       });
     }
 
