@@ -19,9 +19,9 @@ const SESSION_SECRET = process.env.SESSION_SECRET;
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const DEFAULT_CONTENT = {
   "site.name": "Ayekantún",
-  "site.email": "ayekantunescuelapatinaje@gmail.com",
+  "site.email": "sergio.ruiz.espinoza@gmail.com",
   "site.phone": "+56 9 9713 1557",
-  "site.whatsapp": "56997131557",
+  "site.whatsapp": "56991252341",
   "site.address": "Quilpué, Región de Valparaíso, Chile",
   "site.instagram": "https://www.instagram.com/patinaje.ayekantun",
   "site.youtube": "https://www.youtube.com/channel/UCs8JTNBykzcqsRhGCOMl6Gg",

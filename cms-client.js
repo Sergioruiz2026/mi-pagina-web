@@ -327,11 +327,23 @@
       });
     }
 
+    const phone = (content["site.phone"] || "").trim();
+    const phoneDigits = phone.replace(/\D/g, "");
+    if (phoneDigits) {
+      document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
+        link.href = `tel:+${phoneDigits}`;
+        if (/\+?[\d\s()-]{8,}/.test(link.textContent)) link.textContent = phone;
+      });
+    }
+
     const whatsapp = (content["site.whatsapp"] || "").replace(/\D/g, "");
     if (whatsapp) {
+      const whatsappDisplay = whatsapp.startsWith("56") && whatsapp.length === 11
+        ? `+56 9 ${whatsapp.slice(3, 7)} ${whatsapp.slice(7)}`
+        : `+${whatsapp}`;
       document.querySelectorAll('a[href*="wa.me"]').forEach((link) => {
         link.href = `https://wa.me/${whatsapp}`;
-        if (/\+?[\d\s()-]{8,}/.test(link.textContent)) link.textContent = content["site.phone"] || link.textContent;
+        if (/\+?[\d\s()-]{8,}/.test(link.textContent)) link.textContent = whatsappDisplay;
       });
       document.querySelectorAll('[onclick*="wa.me"]').forEach((button) => {
         if (button.dataset.whatsappWired) return;
