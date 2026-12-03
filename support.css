@@ -14,9 +14,10 @@
 }
 
 .support-card h3,
-.page-footer .support-card h3 {
+.page-footer .support-card h3,
+main .support-card h3 {
     margin: 0 0 12px;
-    color: #f5f0f0;
+    color: #f5f0f0 !important;
     font-size: 1.75rem;
     line-height: 1.2;
 }
@@ -44,6 +45,13 @@
     margin-right: 5px;
 }
 
+.support-card__label,
+.support-card__label *,
+.page-footer .support-card__label,
+.page-footer .support-card__label * {
+    color: #b5aaaa !important;
+}
+
 .support-card__contact a,
 .page-footer .support-card__contact a {
     color: #ff1739 !important;
@@ -59,7 +67,13 @@
 }
 
 @media (max-width: 480px) {
-    .support-card p {
+    .support-card p,
+    .page-footer .support-card p {
         font-size: 1.05rem;
+    }
+
+    .support-card__email a,
+    .page-footer .support-card__email a {
+        font-size: 0.95rem;
     }
 }
